@@ -1,0 +1,45 @@
+
+const express = require('express');
+const mongoose = require('mongoose');
+const path = require('path');
+
+const studentRoutes = require('./routes/studentRoutes');
+
+const app = express();
+
+// Middleware
+app.use(express.json());
+
+// Serve CSS
+app.get('/style.css', (req, res) => {
+    res.sendFile(path.join(__dirname, 'style.css'));
+});
+
+// Student API Routes
+app.use(studentRoutes);
+
+// Homepage
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+// MongoDB Connection
+async function startServer() {
+    try {
+        await mongoose.connect(
+            'mongodb://localhost:27017/student_management'
+        );
+
+        console.log('Connected to MongoDB');
+
+        app.listen(3000, () => {
+            console.log('Server running on port 3000');
+            console.log('http://localhost:3000');
+        });
+
+    } catch (error) {
+        console.error('MongoDB Error:', error.message);
+    }
+}
+
+startServer();

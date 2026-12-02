@@ -1,0 +1,121 @@
+
+const express = require("express");
+const path = require("node:path");
+
+const app = express();
+const PORT = 3000;
+
+
+// Parse JSON request bodies
+app.use(express.json());
+
+
+// Sample student data
+const students = [
+    { id: 1, name: "Maria Santos", course: "BSIT" },
+    { id: 2, name: "Juan Dela Cruz", course: "BSCS" },
+    { id: 3, name: "Ana Reyes", course: "BSIT" }
+];
+
+
+// Serve static files
+app.use(express.static(path.join(__dirname, "public")));
+
+
+// Home route
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+
+// About route
+app.get("/about", (req, res) => {
+    res.send("Student Information Application");
+});
+
+
+// Get all students, optionally filtered by course
+app.get("/api/students", (req, res) => {
+    const course = req.query.course;
+
+    let results = students;
+
+    if (course) {
+        results = students.filter(student =>
+            student.course.toLowerCase() === course.toLowerCase()
+        );
+    }
+
+    res.json(results);
+});
+
+
+// Get a student by ID
+app.get("/api/students/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({
+            error: "Student ID must be a positive integer."
+        });
+    }
+
+    const student = students.find(item => item.id === id);
+
+    if (!student) {
+        return res.status(404).json({
+            error: "Student not found."
+        });
+    }
+
+    res.json(student);
+});
+
+
+// Receive student data
+app.post("/api/students", (req, res) => {
+    const { id, name, course } = req.body;
+
+    if (!Number.isInteger(id) || id <= 0 ||
+        typeof name !== "string" || !name.trim() ||
+        typeof course !== "string" || !course.trim()) {
+        return res.status(400).json({
+            error: "Provide a positive integer ID, name, and course."
+        });
+    }
+
+    const duplicate = students.some(student => student.id === id);
+
+    if (duplicate) {
+        return res.status(409).json({
+            error: "A student with this ID already exists."
+        });
+    }
+
+    const newStudent = {
+        id,
+        name: name.trim(),
+        course: course.trim()
+    };
+
+    students.push(newStudent);
+
+    res.status(201).json({
+        message: "Student added successfully.",
+        student: newStudent
+    });
+});
+
+
+// Handle unmatched requests
+app.use((req, res) => {
+    res.status(404).json({
+        error: "Route or resource not found."
+    });
+});
+
+
+// Start the server
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+});
