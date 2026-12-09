@@ -120,21 +120,6 @@ function renderTable() {
         idCell.setAttribute("aria-label", `Teacher ID ${teacher._id}`);
         idCell.dataset.label = "Teacher ID";
         row.append(idCell);
-        const photoCell = document.createElement("td");
-        const avatar = document.createElement("span");
-        avatar.className = "record-avatar";
-        avatar.setAttribute("aria-label", `${teacher.name} avatar`);
-        if (teacher.photo) {
-            const image = document.createElement("img");
-            image.src = teacher.photo;
-            image.alt = "";
-            avatar.append(image);
-        } else {
-            avatar.textContent = teacher.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-        }
-        photoCell.append(avatar);
-        photoCell.dataset.label = "Photo";
-        row.append(photoCell);
         for (const [index, value] of [teacher.name, teacher.email, teacher.department, teacher.subject].entries()) {
             const cell = document.createElement("td");
             cell.dataset.label = ["Name", "Email", "Department", "Subject"][index];
@@ -172,8 +157,6 @@ function openForm(teacher = null) {
     el("teacherForm").reset();
     el("teacherId").value = teacher?._id || "";
     for (const field of ["name", "email", "department", "subject"]) el(field).value = teacher?.[field] || "";
-    showRecordPhoto(el("teacherPhotoPreview"), teacher?.photo);
-    el("teacherPhotoHint").hidden = !teacher?.photo;
     el("formTitle").textContent = teacher ? "Edit Teacher" : "Add Teacher";
     el("formSubtitle").textContent = teacher ? "Update the teacher information below." : "Enter the teacher information below.";
     el("saveButton").textContent = teacher ? "Update Teacher" : "Save Teacher";
@@ -195,13 +178,6 @@ async function viewTeacher(id) {
         const teacher = await getTeacher(id);
         const details = el("teacherDetails");
         details.replaceChildren();
-        if (teacher.photo) {
-            const image = document.createElement("img");
-            image.className = "detail-photo";
-            image.src = teacher.photo;
-            image.alt = "Teacher photo";
-            details.append(image);
-        }
         for (const [label, value] of [["Teacher ID", teacher._id], ["Name", teacher.name], ["Email", teacher.email], ["Department", teacher.department], ["Subject", teacher.subject], ["Date Created", teacher.createdAt], ["Last Updated", teacher.updatedAt]]) {
             const group = document.createElement("div");
             group.className = "detail-group";
@@ -226,8 +202,6 @@ async function saveTeacher(event) {
     busy = true;
     el("saveButton").disabled = true;
     try {
-        const photo = await readRecordPhoto(el("teacherPhoto"));
-        if (photo) teacher.photo = photo;
         const result = await request(id ? `${API_URL}/${encodeURIComponent(id)}` : API_URL, {
             method: id ? "PUT" : "POST",
             headers: { "Content-Type": "application/json" },
@@ -265,15 +239,6 @@ async function deleteTeacher() {
 
 el("teacherForm").addEventListener("submit", saveTeacher);
 el("closeSuccessButton").addEventListener("click", () => el("successModal").close());
-el("teacherPhoto").addEventListener("change", async () => {
-    try {
-        const photo = await readRecordPhoto(el("teacherPhoto"));
-        if (photo) showRecordPhoto(el("teacherPhotoPreview"), photo);
-    } catch (error) {
-        el("teacherPhoto").value = "";
-        message(el("formMessage"), error.message, "error");
-    }
-});
 el("addTeacherButton").addEventListener("click", () => openForm());
 el("refreshButton").addEventListener("click", loadTeachers);
 el("confirmDeleteButton").addEventListener("click", deleteTeacher);

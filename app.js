@@ -8,20 +8,19 @@ const studentRoutes = require("./routes/studentRoutes");
 const teacherRoutes = require("./routes/teacherRoutes");
 const { authRoutes, requireAdmin, protectPage } = require("./routes/authRoutes");
 
-const validatePhoto = require("./middleware/photoRules");
 const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
-app.use(express.json({ limit: "3mb" }));
+app.use(express.json());
 
 app.use("/api", authRoutes);
 app.get(["/", "/index.html", "/teachers.html"], protectPage);
 
 app.use(express.static(path.join(__dirname, "public")));
 
-app.use("/api/students", requireAdmin, validatePhoto, studentRoutes);
-app.use("/api/teachers", requireAdmin, validatePhoto, teacherRoutes);
+app.use("/api/students", requireAdmin, studentRoutes);
+app.use("/api/teachers", requireAdmin, teacherRoutes);
 
 app.use((req, res) => res.status(404).json({ message: "API endpoint not found" }));
 

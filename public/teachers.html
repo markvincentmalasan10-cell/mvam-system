@@ -9,7 +9,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="/js/auth.js" defer></script>
-    <script src="/js/photo.js" defer></script>
     <script src="/js/teacher.js" defer></script>
 </head>
 <body class="teacher-page">
@@ -25,7 +24,7 @@
     <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
 </svg>
 <aside class="sidebar" aria-label="Application sections">
-    <div class="sidebar-title"><img class="sidebar-logo" src="/images/logo.png" alt="System logo"><strong>Information<br>Management<br>System</strong></div>
+    <div class="sidebar-title"><strong>Information<br>Management<br>System</strong></div>
     <nav class="sidebar-links" aria-label="Records"><a href="/"><svg class="icon"><use href="#icon-students"></use></svg>Students</a><a href="/teachers.html" aria-current="page"><svg class="icon"><use href="#icon-teachers"></use></svg>Teachers</a></nav>
 </aside>
 <div class="container">
@@ -37,7 +36,6 @@
     </nav>
     <header class="main-header">
         <div class="header-text"><h1>Teacher Management</h1><p>Manage and organize teacher records</p></div>
-        <div class="admin-profile" aria-label="Signed in as administrator"><img class="admin-avatar" src="/images/admin.jpg" alt="Neriss Mangaliag"><span class="admin-profile-text"><strong>Neriss Mangaliag</strong><small>Administrator</small></span></div>
     </header>
     <section class="summary-container">
         <div class="summary-card"><p><svg class="icon"><use href="#icon-teachers"></use></svg>Total Teachers</p><h2 id="totalTeachers">0</h2></div>
@@ -60,7 +58,7 @@
             </div>
             <div class="filter-actions"><button type="button" class="btn-secondary" id="resetFiltersButton">Reset Filters</button></div>
         </div>
-        <div class="table-responsive"><table><thead><tr><th>Teacher ID</th><th>Photo</th><th>Name</th><th>Email</th><th>Department</th><th>Subject</th><th>Actions</th></tr></thead><tbody id="teacherTable"></tbody></table></div>
+        <div class="table-responsive"><table><thead><tr><th>Teacher ID</th><th>Name</th><th>Email</th><th>Department</th><th>Subject</th><th>Actions</th></tr></thead><tbody id="teacherTable"></tbody></table></div>
         <div class="pagination-container"><p id="paginationInfo" aria-live="polite"></p><div class="pagination-controls"><button type="button" class="pagination-btn" id="prevButton">Previous</button><div id="pageNumbers"></div><button type="button" class="pagination-btn" id="nextButton">Next</button></div></div>
     </section>
     <footer class="main-footer"><p>Information Management System @2026</p></footer>
@@ -72,7 +70,6 @@
         <div class="form-group"><label for="email">Email</label><input id="email" type="email" required></div>
         <div class="form-group"><label for="department">Department</label><input id="department" required maxlength="100"></div>
         <div class="form-group"><label for="subject">Subject</label><input id="subject" required maxlength="100"></div>
-        <div class="form-group"><label for="teacherPhoto">Photo (optional, PNG, JPEG, or WebP, under 2 MB)</label><input type="file" id="teacherPhoto" accept="image/png,image/jpeg,image/webp"><img id="teacherPhotoPreview" class="photo-preview" alt="Teacher photo preview" hidden><small id="teacherPhotoHint" class="field-hint" hidden>Leave this empty to keep the current photo.</small></div>
         <p id="formMessage" role="status"></p><div class="modal-actions"><button type="button" class="btn-secondary" id="cancelButton">Cancel</button><button type="submit" class="btn-primary" id="saveButton">Save Teacher</button></div>
     </form>
 </div></dialog>

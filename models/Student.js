@@ -13,10 +13,6 @@ const studentSchema = new mongoose.Schema(
             unique: true,
             lowercase: true
         },
-        photo: { 
-            type: String, 
-            default: "" 
-        },
         course: {
             type: String,
             required: true

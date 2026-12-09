@@ -13,7 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <script src="/js/auth.js" defer></script>
-    <script src="/js/photo.js" defer></script>
     <script src="/js/student.js" defer></script>
 </head>
 
@@ -31,7 +30,7 @@
     </svg>
 
     <aside class="sidebar" aria-label="Application sections">
-        <div class="sidebar-title"><img class="sidebar-logo" src="/images/logo.png" alt="System logo"><strong>Information<br>Management<br>System</strong></div>
+        <div class="sidebar-title"><strong>Information<br>Management<br>System</strong></div>
         <nav class="sidebar-links" aria-label="Records"><a href="/" aria-current="page"><svg class="icon"><use href="#icon-students"></use></svg>Students</a><a href="/teachers.html"><svg class="icon"><use href="#icon-teachers"></use></svg>Teachers</a></nav>
     </aside>
 
@@ -52,11 +51,6 @@
                 <h1>Student Management</h1>
                 <p>Manage and organize student records</p>
             </div>
-            <div class="admin-profile" aria-label="Signed in as administrator">
-                <img class="admin-avatar" src="/images/admin.jpg" alt="Neriss Mangaliag">
-                <span class="admin-profile-text"><strong>Neriss Mangaliag</strong><small>Administrator</small></span>
-            </div>
-
         </header>
 
 
@@ -230,7 +224,6 @@
 
                         <tr>
                             <th>Student ID</th>
-                            <th>Photo</th>
                             <th>Name</th>
                             <th>Email</th>
                             <th>Course</th>
@@ -389,14 +382,6 @@
 
                 </div>
 
-                <div class="form-group">
-                    <label for="studentPhoto">Photo (optional, PNG, JPEG, or WebP, under 2 MB)</label>
-                    <input type="file" id="studentPhoto" accept="image/png,image/jpeg,image/webp">
-                    <img id="studentPhotoPreview" class="photo-preview" alt="Student photo preview" hidden>
-                    <small id="studentPhotoHint" class="field-hint" hidden>Leave this empty to keep the current photo.</small>
-                </div>
-
-
                 <p id="message" role="status"></p>
 
 
@@ -451,7 +436,6 @@
 
 
             <div class="student-details">
-                <img id="viewStudentPhoto" class="detail-photo" alt="Student photo" hidden>
 
                 <div class="detail-group">
                     <span class="detail-label">Student ID</span>

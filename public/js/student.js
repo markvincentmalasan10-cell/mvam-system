@@ -390,9 +390,6 @@ async function saveStudent(event) {
 
     try {
 
-        const photo = await readRecordPhoto(getElement("studentPhoto"));
-        if (photo) student.photo = photo;
-
         const result = await apiRequest(url, {
 
             method: method,
@@ -529,8 +526,6 @@ async function viewStudent(id) {
         getElement("viewUpdatedAt").textContent =
             formatDate(student.updatedAt);
 
-        showRecordPhoto(getElement("viewStudentPhoto"), student.photo);
-
 
         // OPEN VIEW MODAL
 
@@ -592,9 +587,6 @@ async function editStudent(id) {
 
         getElement("yearLevel").value =
             student.yearLevel;
-
-        showRecordPhoto(getElement("studentPhotoPreview"), student.photo);
-        getElement("studentPhotoHint").hidden = !student.photo;
 
 
         // CHANGE MODAL TITLE
@@ -1126,22 +1118,6 @@ function renderTable() {
         idCell.dataset.label = "Student ID";
         row.appendChild(idCell);
 
-        const photoCell = document.createElement("td");
-        const avatar = document.createElement("span");
-        avatar.className = "record-avatar";
-        avatar.setAttribute("aria-label", `${student.name} avatar`);
-        if (student.photo) {
-            const image = document.createElement("img");
-            image.src = student.photo;
-            image.alt = "";
-            avatar.appendChild(image);
-        } else {
-            avatar.textContent = student.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-        }
-        photoCell.appendChild(avatar);
-        photoCell.dataset.label = "Photo";
-        row.appendChild(photoCell);
-
         const values = [
 
             student.name,
@@ -1412,8 +1388,6 @@ function changePage(page) {
 // RESET FORM
 
 function resetForm() {
-    showRecordPhoto(getElement("studentPhotoPreview"), "");
-    getElement("studentPhotoHint").hidden = true;
 
     form.reset();
 
@@ -1491,15 +1465,6 @@ function closeDeleteModal() {
 
 form.addEventListener("submit", saveStudent);
 getElement("closeSuccessButton").addEventListener("click", () => getElement("successModal").close());
-getElement("studentPhoto").addEventListener("change", async () => {
-    try {
-        const photo = await readRecordPhoto(getElement("studentPhoto"));
-        if (photo) showRecordPhoto(getElement("studentPhotoPreview"), photo);
-    } catch (error) {
-        getElement("studentPhoto").value = "";
-        showMessage(message, error.message, "error");
-    }
-});
 
 
 getElement("addStudentButton")

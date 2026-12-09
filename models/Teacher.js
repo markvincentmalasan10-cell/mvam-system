@@ -14,10 +14,6 @@ const teacherSchema = new mongoose.Schema(
             lowercase: true, 
             trim: true 
         },
-        photo: { 
-            type: String, 
-            default: "" 
-        },
         department: { 
             type: String, 
             required: true, 

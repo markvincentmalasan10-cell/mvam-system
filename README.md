@@ -6,7 +6,6 @@ A simple Node.js, Express, MongoDB, and Mongoose app for managing student and te
 
 - Add, view, edit, and delete students and teachers
 - Search, filter, sort, and paginate records
-- Upload an optional photo for each record
 - Admin login and logout
 
 ## Run locally
@@ -64,7 +63,7 @@ Example teacher body:
 - `routes/` defines the API endpoints and login.
 - `controllers/` contains student and teacher CRUD logic.
 - `models/` defines MongoDB record fields.
-- `public/` contains the pages, JavaScript, CSS, and images.
+- `public/` contains the pages, JavaScript, and CSS.
 
 ## Author
 
